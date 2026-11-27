@@ -1,0 +1,21 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      MASTER_KEY: ${MASTER_KEY}
+      DB: /data/shop.db
+      BIND: 0.0.0.0
+      ADMIN_ALLOW_IPS: ${ADMIN_ALLOW_IPS:-}
+    volumes: [appdata:/data]
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80","443:443"]
+    environment:
+      SHOP_DOMAIN: ${SHOP_DOMAIN}
+      ADMIN_DOMAIN: ${ADMIN_DOMAIN}
+    volumes: [./Caddyfile:/etc/caddy/Caddyfile:ro, caddy_data:/data]
+volumes:
+  appdata: {}
+  caddy_data: {}

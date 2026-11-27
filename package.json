@@ -1,0 +1,2 @@
+{"name":"keyvault-server","version":"1.0.0","private":true,"engines":{"node":">=18"},"scripts":{"start":"node server.js"},
+"dependencies":{"argon2":"^0.40.0","better-sqlite3":"^11.0.0","express":"^4.19.0","express-rate-limit":"^7.0.0","helmet":"^7.0.0"}}

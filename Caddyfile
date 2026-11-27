@@ -1,0 +1,6 @@
+{$SHOP_DOMAIN} {
+	reverse_proxy app:3000
+}
+{$ADMIN_DOMAIN} {
+	reverse_proxy app:3001
+}
